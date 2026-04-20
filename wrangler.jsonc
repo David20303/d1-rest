@@ -1,0 +1,27 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "d1-rest",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-03-03",
+    "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "spotifylyrics",
+          "database_id": "68464bb2-1fcf-442d-9210-c1752730fbc3"
+        }
+    ],
+    "secrets_store_secrets": [
+        {
+            "store_id": "281aa4a928754a3c93a0830690dfc0d0",
+            "binding": "SECRET",
+            "secret_name": "sp_dc"
+        }
+    ],
+	"observability": {
+		"enabled": true
+	}
+}
